@@ -964,9 +964,10 @@
     });
 
     // 12 campanadas
+    const BELL_INTERVAL_MS = 3000; // 3 segundos por campanada
+
     for (let i=1;i<=12;i++){
-      scheduleAt(diff + (i-1)*1000, ()=>{
-        // En el inicio de uvas, activamos modo foco automático
+      scheduleAt(diff + (i-1)*BELL_INTERVAL_MS, ()=>{
         if (i === 1) enterFocus();
 
         stageEl.textContent = "Campanadas / Otkucaji";
@@ -978,6 +979,7 @@
         if (i === 12) scheduleAt(700, ()=>finish());
       });
     }
+
 
     function finish(){
       stageEl.textContent = "Fin / Kraj";
